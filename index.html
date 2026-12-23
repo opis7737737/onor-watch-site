@@ -3,20 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onor Watch - 2 anni di GSI gratuita, poi 2,12 €</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#fff}main{max-width:760px;margin:auto;padding:48px 20px}.card{background:#151c33;border:1px solid #2a3557;border-radius:24px;padding:32px}h1{font-size:44px;margin:0 0 12px}.price{font-size:32px;font-weight:800;color:#35c4ff}button{font-size:18px;padding:14px 28px;border:0;border-radius:999px;background:#666;color:#ddd;cursor:not-allowed}small{color:#b8c0d8}</style>
+<title>Onor Watch gratuito</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#fff}main{max-width:760px;margin:auto;padding:40px 20px}.card{background:#151c33;border:1px solid #2a3557;border-radius:24px;padding:32px}h1{font-size:44px;margin:0 0 12px}.free{font-size:32px;font-weight:800;color:#35c4ff}label{display:block;margin:16px 0 6px}input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #445}button{font-size:18px;padding:14px 28px;border:0;border-radius:999px;background:#159947;color:#fff;cursor:pointer;margin-top:20px}button:disabled{background:#666;color:#ddd;cursor:not-allowed}.check{display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:4px}small,.notice{color:#b8c0d8}#msg{font-weight:700}</style>
 </head>
 <body>
 <main><div class="card">
 <h1>Onor Watch</h1>
+<p class="free">Onor gratuito</p>
 <p>Software proprietario di Owopi and Ultra.</p>
-<p class="price">2 anni di GSI gratuita, poi 2,12 €</p>
 <h2>Requisiti</h2>
 <ul><li>8GB</li><li>ARM64</li></ul>
-<p><button type="button" disabled aria-disabled="true">2 anni di GSI gratuita, poi 2,12 €</button></p>
-<p><strong>Pagamento/licenza non ancora configurati</strong></p>
-<p>Nessun download GSI pubblico senza pagamento/licenza. Questa pagina e solo informativa.</p>
+<h2>Crea account Onor gratuito</h2>
+<p class="notice">Avviso: controllo solo locale nel browser. Email, username, telefono e password non vengono inviati ne salvati su server e nessun account reale viene creato.</p>
+<form id="form" autocomplete="off" novalidate>
+<label for="email">Email</label><input id="email" type="email" required autocomplete="off">
+<label for="username">Username</label><input id="username" type="text" required autocomplete="off">
+<label for="password">Password</label><input id="password" type="password" required autocomplete="off">
+<label for="confirm">Conferma password</label><input id="confirm" type="password" required autocomplete="off">
+<label for="phone">Telefono (facoltativo)</label><input id="phone" type="tel" autocomplete="off">
+<label class="check"><input id="copyright" type="checkbox" required><span>Accetto il copyright e le condizioni di Onor Watch (obbligatorio). Copyright 2026 Owopi and Ultra.</span></label>
+<button type="submit">Continua</button>
+</form>
+<p id="msg" role="status"></p>
+<p><button id="download" type="button" disabled>Scarica ora</button></p>
 <p><small>Copyright 2026 Owopi and Ultra. Tutti i diritti riservati.</small></p>
 </div></main>
+<script>
+const form=document.getElementById('form');const msg=document.getElementById('msg');const download=document.getElementById('download');
+form.addEventListener('submit',function(e){e.preventDefault();const email=document.getElementById('email').value.trim();const username=document.getElementById('username').value.trim();const password=document.getElementById('password').value;const confirm=document.getElementById('confirm').value;const accepted=document.getElementById('copyright').checked;
+if(!email||!email.includes('@')||!username||!password||!confirm){msg.textContent='Compila email, username, password e conferma password.';download.disabled=true;return;}
+if(password!==confirm){msg.textContent='Le password non coincidono.';download.disabled=true;return;}
+if(!accepted){msg.textContent='Devi accettare il copyright per continuare.';download.disabled=true;return;}
+msg.textContent='Controllo locale completato. Nessun dato inviato o salvato su server. Ora puoi scaricare Onor Watch gratuito.';download.disabled=false;});
+download.addEventListener('click',function(){if(!download.disabled){window.location.href='onor-watch.gsi';}});
+</script>
 </body>
 </html>
