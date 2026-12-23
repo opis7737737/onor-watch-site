@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onor Watch gratuito</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#fff}main{max-width:760px;margin:auto;padding:40px 20px}.card{background:#151c33;border:1px solid #2a3557;border-radius:24px;padding:32px}h1{font-size:44px;margin:0 0 12px}.free{font-size:32px;font-weight:800;color:#35c4ff}label{display:block;margin:16px 0 6px}input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #445}button{font-size:18px;padding:14px 28px;border:0;border-radius:999px;background:#159947;color:#fff;cursor:pointer;margin-top:20px}button:disabled{background:#666;color:#ddd;cursor:not-allowed}.check{display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:4px}small,.notice{color:#b8c0d8}#msg{font-weight:700}</style>
+<title>Onor Watch gratuito - x86_64 test</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#fff}main{max-width:760px;margin:auto;padding:40px 20px}.card{background:#151c33;border:1px solid #2a3557;border-radius:24px;padding:32px}h1{font-size:44px;margin:0 0 12px}.free{font-size:32px;font-weight:800;color:#35c4ff}.warn{background:#3a2410;border:1px solid #a66a00;border-radius:14px;padding:16px}label{display:block;margin:16px 0 6px}input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #445}button{font-size:18px;padding:14px 28px;border:0;border-radius:999px;background:#159947;color:#fff;cursor:pointer;margin-top:20px}button:disabled{background:#666;color:#ddd;cursor:not-allowed}.check{display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:4px}small,.notice{color:#b8c0d8}#msg{font-weight:700}</style>
 </head>
 <body>
 <main><div class="card">
 <h1>Onor Watch</h1>
 <p class="free">Onor gratuito</p>
-<p>Software proprietario di Owopi and Ultra.</p>
+<p>Software proprietario di Owopi and Ultra, con framework Android completo.</p>
 <h2>Requisiti</h2>
-<ul><li>8GB</li><li>ARM64</li></ul>
+<ul><li>4GB RAM</li><li>Framework Android completo</li><li>x86_64 test</li></ul>
+<p class="warn"><strong>Attenzione:</strong> versione di test x86_64. <strong>Non flashare su smartwatch ARM64.</strong></p>
+<p class="notice">Avviso download: la GSI grande non e caricata su questo sito. Il pulsante Scarica ora, dopo il form, scarica la vecchia GSI gia presente.</p>
 <h2>Crea account Onor gratuito</h2>
 <p class="notice">Avviso: controllo solo locale nel browser. Email, username, telefono e password non vengono inviati ne salvati su server e nessun account reale viene creato.</p>
 <form id="form" autocomplete="off" novalidate>
@@ -34,7 +36,7 @@ form.addEventListener('submit',function(e){e.preventDefault();const email=docume
 if(!email||!email.includes('@')||!username||!password||!confirm){msg.textContent='Compila email, username, password e conferma password.';download.disabled=true;return;}
 if(password!==confirm){msg.textContent='Le password non coincidono.';download.disabled=true;return;}
 if(!accepted){msg.textContent='Devi accettare il copyright per continuare.';download.disabled=true;return;}
-msg.textContent='Controllo locale completato. Nessun dato inviato o salvato su server. Ora puoi scaricare Onor Watch gratuito.';download.disabled=false;});
+msg.textContent='Controllo locale completato. Nessun dato inviato o salvato su server. Ora puoi scaricare la vecchia GSI. Non flashare su smartwatch ARM64.';download.disabled=false;});
 download.addEventListener('click',function(){if(!download.disabled){window.location.href='onor-watch.gsi';}});
 </script>
 </body>
